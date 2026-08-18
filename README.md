@@ -1,1 +1,64 @@
 # Deliverable-4-Final-Insights
+
+## Hotel Booking Cancellation Prediction with Data Mining Techniques
+### Project Overview
+Hotel booking cancellation prediction is an important application of data mining in the hospitality industry. Booking cancellations can affect room availability, revenue planning, staffing, and overall hotel operations. The aim of this project is to analyze hotel booking behavior using regression, classification, clustering, and association rule mining techniques. The key goal is to predict booking cancellations, identify important booking characteristics, discover customer segments, and develop data-informed business recommendations. Machine learning and visual analytics have increasingly been applied to hotel booking cancellation prediction to support better hospitality decision-making.
+
+### Dataset Description
+The project is based on the hotel booking dataset, which contains booking-level information about hotel reservations, customer characteristics, stay details, market segments, deposit information, pricing, and reservation outcomes. The dataset contains both numerical and categorical variables, making it suitable for multiple data mining techniques. The is_canceled variable was used as the primary classification target to determine whether a hotel booking was canceled.
+
+### Data Preparation and Preprocessing
+The dataset was loaded and analyzed to understand the data types, variables, and overall structure. Different variables were removed for individual analyses when they represented target or outcome-related information. Numerical variables were standardized using StandardScaler, while categorical variables were transformed using OneHotEncoder with unknown categories ignored. The classification and regression datasets were divided into training and testing sets, while separate preprocessing procedures were applied for clustering and association rule mining.
+
+### Exploratory Data Analysis
+The classification analysis showed a difference between canceled and non-canceled bookings. The classification report indicated that class 0 had stronger prediction performance than class 1. For the Decision Tree classification report, class 0 achieved precision, recall, and F1-score values of approximately 0.86, while class 1 achieved values of approximately 0.63, 0.64, and 0.64. The results indicate that canceled bookings are more difficult to identify than non-canceled bookings. Therefore, accuracy was considered together with F1-score and ROC-AUC when evaluating the classification models.
+
+### Regression Analysis
+The regression analysis was performed to predict Average Daily Rate (ADR) using customer, reservation, stay, and booking characteristics. Linear Regression achieved an MAE of 22.781, RMSE of 31.351, and R² score of 0.644. Random Forest Regression achieved an MAE of 9.636, RMSE of 21.741, and R² score of 0.829. Since Random Forest produced the higher R² value and lower MAE and RMSE values, it provided better predictive performance than Linear Regression for ADR prediction. The use of machine learning for extracting predictive patterns from hotel booking data is consistent with recent hospitality research.
+
+### Classification Analysis
+Decision Tree and K-Nearest Neighbour classification algorithms were implemented to predict hotel booking cancellations. The initial Decision Tree achieved an accuracy of 79.91%, an F1 score of 63.81%, and a ROC-AUC of 75.29%. After hyperparameter tuning, the Decision Tree improved to 81.97% accuracy, 65.47% F1 score, and 87.66% ROC-AUC. The initial KNN achieved 79.22% accuracy, 60.95% F1 score, and 81.40% ROC-AUC, while the tuned KNN achieved 79.28% accuracy, 60.68% F1 score, and 82.48% ROC-AUC.
+
+### Best Classification Model
+The tuned Decision Tree performed best among the classification models tested. The model achieved 81.97% accuracy, a 65.47% F1 score, and an 87.66% ROC-AUC. The improvement in ROC-AUC indicates that tuning substantially improved the model's ability to distinguish between canceled and non-canceled bookings. The tuned KNN produced a lower F1 score and ROC-AUC than the tuned Decision Tree. The results support the use of an optimized Decision Tree as the final cancellation prediction model, while recent research similarly highlights machine learning as an effective approach for hotel cancellation prediction.
+
+### Customer Booking Segmentation
+K-Means clustering was used to identify groups of hotel bookings with similar characteristics. Variables related to cancellation and reservation outcomes were removed before clustering. Numerical variables were standardized, and categorical variables were transformed using OneHotEncoder. Different cluster counts were evaluated using silhouette scores, and four clusters were selected as the optimal clustering solution. The four-cluster structure provides a useful basis for understanding differences among hotel booking segments.
+
+### Cluster Analysis Findings
+The final K-Means model generated four booking segments. PCA was used to visualize the clusters using two principal components. The explained variance ratios for PCA1 and PCA2 were 0.1208 and 0.0870, respectively, meaning that the two components explained approximately 20.78% of the variation in the transformed data. Cluster profiles were analyzed using variables such as lead time, total nights, adults, children, ADR, and total guests. The cluster analysis provides an additional perspective on booking behavior beyond the classification model.
+
+### Association Rule Mining
+The Apriori algorithm was used to identify relationships among hotel type, deposit type, customer type, market segment, meal, and cancellation status. Transactions were created by converting booking attributes into attribute-value items. Frequent itemsets were identified using a minimum support of 5%. Association rules were then generated using a minimum confidence of 50%, and rules with lift greater than one were retained. A total of 279 frequent itemsets were identified from the analysis.
+
+### Association Rule Findings
+The association analysis identified combinations of hotel booking characteristics that occurred together within the dataset. Rules with higher confidence and lift greater than one represented stronger relationships between booking characteristics. Cancellation-related rules were specifically extracted by filtering the consequents for canceled bookings. These associations can help identify booking combinations that may require additional attention from hotel management. Association and machine-learning approaches can complement one another by providing both predictive results and behavioral patterns.
+
+### Feature Importance Analysis
+Feature importance analysis was performed using the tuned Decision Tree to identify the variables that contributed most to cancellation prediction. The transformed feature names were extracted from the preprocessing pipeline and ranked according to their importance values. The top ten features were displayed using a horizontal bar chart. Feature importance provides an interpretable view of the classification model and helps identify the booking characteristics that contribute most strongly to cancellation predictions. Explainable analysis is useful because hotel managers can use important predictors to understand and act on cancellation risk.
+
+### Major Findings
+The overall analysis showed that multiple data mining techniques provide complementary information about hotel booking behavior. Random Forest Regression performed better than Linear Regression for ADR prediction, achieving an R² score of 0.829 compared with 0.644. The tuned Decision Tree was the strongest cancellation classification model, achieving 81.97% accuracy, a 65.47% F1 score, and an 87.66% ROC-AUC. The tuned KNN achieved 79.28% accuracy, a 60.68% F1 score, and an 82.48% ROC-AUC. K-Means identified four booking segments, while Apriori identified 279 frequent itemsets.
+
+### Business Recommendations
+Recommendation 1: Identify High-Risk Bookings. The tuned Decision Tree should be used to identify bookings with a higher probability of cancellation. High-risk reservations can receive additional confirmation messages or proactive communication before arrival. Using predictive models to identify cancellation risk can support more effective hotel booking management.
+
+Recommendation 2: Use Targeted Confirmation Strategies. Hotels can use cancellation predictions to prioritize customer communication. High-risk bookings can receive reminders, confirmation requests, or flexible modification options. Such strategies can help reduce unexpected cancellations and improve room availability planning.
+
+Recommendation 3: Review Booking and Deposit Policies. The association rule analysis can be used to identify combinations of booking characteristics associated with cancellation. Hotel management can review deposit requirements and cancellation policies for higher-risk booking groups while maintaining appropriate customer flexibility.
+
+Recommendation 4: Develop Segment-Based Strategies. The four K-Means clusters can be used to create differentiated marketing and booking-management strategies. Customer communication, promotional offers, and service approaches can be adjusted according to the characteristics of each booking segment rather than applying the same strategy to every reservation.
+
+Recommendation 5: Monitor Model Performance. The cancellation model should be monitored regularly after deployment. Changes in customer behavior, hotel pricing, booking channels, and market conditions can affect model performance. New booking information should be incorporated periodically, and the model should be retrained when performance declines.
+
+### Ethical Considerations
+Customer privacy should be carefully protected when using hotel booking information for predictive analysis. Only relevant booking variables should be used for modeling, and personally identifiable information should be protected. Fairness and potential bias should also be evaluated because historical booking patterns may influence model predictions. Multiple evaluation measures, including accuracy, F1-score, and ROC-AUC, should be considered rather than relying only on accuracy. Feature importance analysis provides greater transparency by helping stakeholders understand the variables influencing cancellation predictions. Responsible deployment should ensure that model predictions support human decision-making rather than automatically determining customer treatment.
+
+### Challenges and Limitations
+The analysis has several limitations. The dataset represents historical hotel booking behavior and may not completely represent current or future booking patterns. The classification results also show that canceled bookings are more difficult to predict than non-canceled bookings. The clustering results depend on the selected variables, preprocessing techniques, and number of clusters. Association rules identify relationships between booking characteristics but do not establish causal relationships. Changes in customer behavior, pricing, hotel policies, and market conditions may also affect future model performance.
+
+### Future Improvements
+Future analysis can evaluate additional algorithms such as Gradient Boosting, XGBoost, and neural networks to determine whether classification performance can be improved. Additional variables such as customer satisfaction, complaints, service quality, booking source, and previous customer behavior could provide more predictive information. Explainable AI techniques such as SHAP could also be incorporated to provide more detailed explanations of individual cancellation predictions. Real-time analytics could further support continuous monitoring of booking behavior and allow hotels to identify high-risk reservations earlier. Machine-learning and visual analytics frameworks can provide a foundation for improving hotel cancellation prediction and decision support.
+
+### Conclusion
+The project demonstrates that regression, classification, clustering, and association rule mining can be effectively combined to analyze hotel booking behavior. Random Forest Regression provided the strongest ADR prediction with an R² score of 0.829. The tuned Decision Tree was the best classification model, achieving 81.97% accuracy, a 65.47% F1 score, and an 87.66% ROC-AUC. Four booking segments were identified through K-Means clustering, and Apriori generated 279 frequent itemsets. The results provide useful information for identifying cancellation risk, understanding booking segments, discovering behavioral relationships, and developing targeted hotel management strategies. Overall, the findings support the use of data mining and machine learning for evidence-based hotel booking and cancellation management.
